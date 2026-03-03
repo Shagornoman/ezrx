@@ -6,7 +6,11 @@ import com.example.ezrx.service.SalesOrderService;
 import com.example.ezrx.scheduler.LastFiveDaysOrderSchedulerService;
 import com.example.ezrx.messaging.ReportProducer;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.core.io.ByteArrayResource;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -23,6 +27,8 @@ import java.util.List;
 @RequestMapping("/api/orders")
 @RequiredArgsConstructor
 public class OrderController {
+
+    private static final Logger logger = LoggerFactory.getLogger(OrderController.class);
 
     private final OrderProcessingService orderProcessingService;
     private final SalesOrderService salesOrderService;
